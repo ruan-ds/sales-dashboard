@@ -47,3 +47,55 @@ Ferramenta de visualização e análise de dados de vendas construída com Pytho
 │   └── custom.css  # Tema escuro customizado
 └── requirements    # Dependências do projeto
 ```
+## Decisões técnicas
+
+- [ADR-008: Padrões de commit](docs/adr/ADR-008-padrao-commit.md)
+- [ADR-010: Regras de escrita para ADRs](docs/adr/ADR-010-regras-de-escrita-para-adrs-do-projeto.md)
+
+## Instalação e execução
+
+Validado com Python 3.12.14. Instale Python 3.12 e execute na raiz do projeto:
+
+```sh
+python -m venv .venv
+```
+
+Ative o ambiente no PowerShell com `.venv\Scripts\Activate.ps1` ou no Linux/macOS
+com `source .venv/bin/activate`. Depois:
+
+```sh
+python -m pip install -r requirements
+python app.py
+```
+
+Abra http://127.0.0.1:8050. O servidor é destinado ao desenvolvimento local.
+O modo debug fica desligado por padrão. Para ativá-lo no PowerShell, execute
+`$env:DASH_DEBUG="1"` antes de iniciar a aplicação; no Linux/macOS, use
+`DASH_DEBUG=1 python app.py`.
+
+## Dados e métricas
+
+O arquivo `sales.csv`, localizado ao lado de `app.py`, deve conter as colunas
+`Date`, `Product`, `Quantity`, `Unit Price` e `Total Value`, sem campos vazios.
+Datas devem usar `YYYY-MM-DD`; valores numéricos devem ser finitos e não negativos.
+A aplicação valida o arquivo na inicialização e deve ser reiniciada após alterações.
+
+Receita é a soma de `Total Value`; quantidade é a soma de `Quantity`.
+`Average Ticket` representa a média de `Total Value` por linha, não por pedido
+identificado. O símbolo `$` é uma convenção de apresentação; o dataset não informa
+a moeda. Linhas repetidas são preservadas, pois não há identificadores de venda
+para distinguir duplicações de transações legítimas.
+
+Limpar produto equivale a selecionar todos; datas ausentes usam os limites do
+arquivo. Intervalos sem vendas ou invertidos exibem valores zero e uma mensagem.
+
+## Verificação
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Os testes verificam filtros, totais, agregação, CSV inválido, execução a partir de
+outro diretório e rotas HTTP/callback. Não substituem a revisão visual no navegador.
+As versões diretas estão fixadas em `requirements`; dependências transitivas ainda
+são resolvidas durante a instalação.
