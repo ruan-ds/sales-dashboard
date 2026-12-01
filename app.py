@@ -113,10 +113,9 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
         selected_metric
     ].sum()
 
-    # Create bar chart showing selected metric by product
-    df_product = filtered_df.groupby("Product", as_index=False)[selected_metric].sum()
+    # Preserve one stacked segment per CSV row and its original hover details.
     fig_bar = px.bar(
-        df_product,
+        filtered_df,
         x="Product",
         y=selected_metric,
         title=f"{selected_metric} per Product",
@@ -131,12 +130,11 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
     metric_label = "Revenue ($)" if selected_metric == "Total Value" else "Quantity"
     fig_bar.update_traces(
         marker_color="#528fff",
-        marker_line_width=0,
-        hovertemplate="%{x}<br>%{y:,.2f}<extra></extra>",
+        marker_line_width=0.5,
+        marker_line_color="#b9cbe5",
     )
     fig_line.update_traces(
         line={"color": "#66b5ff", "width": 2.5},
-        hovertemplate="%{x|%b %d, %Y}<br>%{y:,.2f}<extra></extra>",
     )
     for figure, title in [
         (fig_bar, f"{metric_label} by product"),
@@ -170,7 +168,6 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
             zeroline=False,
             automargin=True,
         )
-    fig_line.update_layout(hovermode="x unified")
 
     if filtered_df.empty:
         for figure in (fig_bar, fig_line):

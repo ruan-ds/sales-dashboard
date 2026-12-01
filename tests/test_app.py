@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import plotly.express as px
+
 import app
 
 
@@ -14,13 +16,26 @@ class DashboardTests(unittest.TestCase):
     ):
         return app.update_dashboard(product, start, end, metric)
 
-    def test_totals_and_aggregation(self):
+    def test_totals_and_row_segments(self):
         cards, bar, line = self.render()
         self.assertEqual(cards[0].children[1].children, "$7,077,560.00")
         self.assertEqual(cards[1].children[1].children, "5,024")
-        self.assertEqual(len(bar.data[0].x), 6)
+        self.assertEqual(len(bar.data[0].x), 1000)
         self.assertEqual(sum(bar.data[0].y), 7077560)
         self.assertEqual(sum(line.data[0].y), 7077560)
+
+    def test_original_bar_segments_and_hover_are_preserved(self):
+        for product in ("all", "Monitor"):
+            for metric in ("Total Value", "Quantity"):
+                with self.subTest(product=product, metric=metric):
+                    _, bar, _ = self.render(product, metric=metric)
+                    rows = app.df if product == "all" else app.df[app.df["Product"] == product]
+                    original = px.bar(rows, x="Product", y=metric)
+                    self.assertEqual(list(bar.data[0].x), list(original.data[0].x))
+                    self.assertEqual(list(bar.data[0].y), list(original.data[0].y))
+                    self.assertEqual(bar.data[0].hovertemplate, original.data[0].hovertemplate)
+                    self.assertEqual(bar.layout.barmode, original.layout.barmode)
+                    self.assertGreater(bar.data[0].marker.line.width, 0)
 
     def test_cleared_controls_use_full_dataset(self):
         cards, _, _ = self.render(None, None, None)
