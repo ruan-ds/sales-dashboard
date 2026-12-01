@@ -211,7 +211,10 @@ h1 {
 }
 
 .radio-group input {
-    display: none;           /* Hide default radios */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .radio-group label {
@@ -293,4 +296,13 @@ h1 {
         flex-direction: column; /* Stack radios */
         gap: 12px;
     }
+}
+/* Keep keyboard focus visible, including custom radio controls. */
+*:focus-visible {
+    outline: 2px solid #60a5fa !important;
+    outline-offset: 3px;
+}
+.radio-group label:has(input:focus-visible) {
+    outline: 2px solid #60a5fa !important;
+    outline-offset: 4px;
 }
