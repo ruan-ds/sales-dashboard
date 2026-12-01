@@ -83,11 +83,18 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
         filtered_df["Total Value"].mean() if not filtered_df.empty else 0
     )  # Average transaction value
 
-    # Create KPI cards as HTML div elements with formatted values
+    # Separate labels from values to keep metrics easy to scan.
     kpis = [
-        html.Div(f"Total Revenue: ${total_revenue:,.2f}", className="kpi-card"),
-        html.Div(f"Total Quantity Sold: {total_quantity}", className="kpi-card"),
-        html.Div(f"Average Ticket: ${average_ticket:,.2f}", className="kpi-card"),
+        html.Div([
+            html.Span(label, className="kpi-label"),
+            html.Strong(value, className="kpi-value"),
+            html.Span(description, className="kpi-description"),
+        ], className="kpi-card")
+        for label, value, description in [
+            ("Total Revenue", f"${total_revenue:,.2f}", "Sales in the selected period"),
+            ("Total Quantity Sold", f"{total_quantity:,}", "Units in the selected period"),
+            ("Average Ticket", f"${average_ticket:,.2f}", "Average sales value per row"),
+        ]
     ]
 
     # Group filtered data by date and sum the selected metric for time series
@@ -103,20 +110,6 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
         y=selected_metric,
         title=f"{selected_metric} per Product",
     )
-    # Apply dark theme styling to bar chart
-    fig_bar.update_layout(
-        paper_bgcolor="#1e293b",  # Background color around the plot area
-        plot_bgcolor="#1e293b",  # Background color of the plot area itself
-        font={"color": "#e2e8f0"},  # Light gray color for all text elements
-    )
-    # Style the grid lines with subtle transparency
-    fig_bar.update_xaxes(
-        showgrid=True, gridcolor="rgba(255,255,255,0.05)"
-    )  # X-axis grid lines
-    fig_bar.update_yaxes(
-        showgrid=True, gridcolor="rgba(255,255,255,0.05)"
-    )  # Y-axis grid lines
-
     # Create line chart showing selected metric over time
     fig_line = px.line(
         df_time_filtered,
@@ -124,19 +117,27 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
         y=selected_metric,
         title=f"{selected_metric} Over Time",
     )
-    # Apply dark theme styling to line chart
-    fig_line.update_layout(
-        paper_bgcolor="#1e293b",  # Background color around the plot area
-        plot_bgcolor="#1e293b",  # Background color of the plot area itself
-        font={"color": "#e2e8f0"},  # Light gray color for all text elements
-    )
-    # Style the grid lines with subtle transparency
-    fig_line.update_xaxes(
-        showgrid=True, gridcolor="rgba(255,255,255,0.05)"
-    )  # X-axis grid lines
-    fig_line.update_yaxes(
-        showgrid=True, gridcolor="rgba(255,255,255,0.05)"
-    )  # Y-axis grid lines
+    metric_label = "Revenue ($)" if selected_metric == "Total Value" else "Quantity"
+    fig_bar.update_traces(marker_color="#528fff", marker_line_width=0,
+                          hovertemplate="%{x}<br>%{y:,.2f}<extra></extra>")
+    fig_line.update_traces(line={"color": "#66b5ff", "width": 2.5},
+                           hovertemplate="%{x|%b %d, %Y}<br>%{y:,.2f}<extra></extra>")
+    for figure, title in [(fig_bar, f"{metric_label} by product"),
+                          (fig_line, f"{metric_label} over time")]:
+        figure.update_layout(
+            title={"text": title, "x": 0.04, "y": 0.94,
+                   "font": {"size": 18, "color": "#edf3ff"}},
+            paper_bgcolor="#1e293b", plot_bgcolor="#1e293b",
+            font={"family": "Segoe UI, sans-serif", "color": "#aebed3", "size": 13},
+            margin={"l": 64, "r": 28, "t": 78, "b": 58},
+            height=380, bargap=0.38,
+            hoverlabel={"bgcolor": "#142238", "font_color": "#edf3ff"},
+        )
+        figure.update_xaxes(title=None, showgrid=False, zeroline=False,
+                            automargin=True, tickfont={"size": 12})
+        figure.update_yaxes(title=None, gridcolor="rgba(174,190,211,0.09)",
+                            zeroline=False, automargin=True)
+    fig_line.update_layout(hovermode="x unified")
 
     if filtered_df.empty:
         for figure in (fig_bar, fig_line):
@@ -153,72 +154,54 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
     return kpis, fig_bar, fig_line
 
 
-# Define the application layout structure
-app.layout = html.Div(
-    [
-        # Main dashboard title
-        html.H1("Sales Dashboard"),
-        # Controls section container
-        html.Div(
-            [
-                # Product selection dropdown
-                html.Label(
-                    "Select Product:", className="control-label"
-                ),  # Label for product dropdown
-                dcc.Dropdown(
-                    id="product-dropdown",  # Unique ID for callback reference
-                    options=[
-                        {"label": "All Products", "value": "all"}
-                    ]  # Default "All" option
-                    + [
-                        {"label": p, "value": p} for p in df["Product"].unique()
-                    ],  # Dynamic options from data
-                    value="all",  # Default selected value
-                    className="dropdown",  # CSS class for styling
-                ),
-                # Date range selection
-                html.Label(
-                    "Select Date Range:", className="control-label"
-                ),  # Label for date picker
-                dcc.DatePickerRange(
-                    id="date-range",  # Unique ID for callback reference
-                    min_date_allowed=df["Date"]
-                    .min()
-                    .date(),  # Minimum selectable date from data
-                    max_date_allowed=df["Date"]
-                    .max()
-                    .date(),  # Maximum selectable date from data
-                    start_date=df["Date"].min().date(),  # Default start date
-                    end_date=df["Date"].max().date(),  # Default end date
-                    display_format="YYYY-MM-DD",  # Date display format
-                    className="date-picker",  # CSS class for styling
-                ),
-                # Metric selection radio buttons
-                html.Label(
-                    "Select Metrics:", className="control-label"
-                ),  # Label for radio buttons
-                dcc.RadioItems(
-                    id="metric-radio",  # Unique ID for callback reference
-                    options=[  # Available metric options
-                        {
-                            "label": "Revenue ($)",
-                            "value": "Total Value",
-                        },  # Revenue option
-                        {"label": "Quantity", "value": "Quantity"},  # Quantity option
-                    ],
-                    value="Total Value",  # Default selected metric
-                    className="radio-group",  # CSS class for custom styling
-                ),
-            ],
-            className="controls-container",
-        ),  # Container CSS class
-        # KPIs display container (populated by callback)
-        html.Div(id="kpis-container", className="kpi-container"),
-        # Charts section
-        dcc.Graph(id="bar-chart", className="dash-graph"),  # Bar chart component
-        dcc.Graph(id="line-chart", className="dash-graph"),  # Line chart component
-    ]
-)
+# Keep the original dark blue identity with a compact, responsive layout.
+app.title = "Sales Dashboard"
+app.layout = html.Main([
+    html.Header([
+        html.Div([
+            html.P("SALES ANALYTICS", className="eyebrow"),
+            html.H1("Sales Dashboard"),
+            html.P("Explore your sales. Understand your performance.", className="subtitle"),
+        ]),
+        html.Div([
+            html.Span("DATA COVERAGE", className="coverage-label"),
+            html.Span(f"{df['Date'].min():%b %d, %Y} - {df['Date'].max():%b %d, %Y}",
+                      className="coverage-value"),
+        ], className="data-coverage"),
+    ], className="dashboard-header"),
+    html.Section([
+        html.Div([
+            html.Label("Product", htmlFor="product-dropdown", className="control-label"),
+            dcc.Dropdown(id="product-dropdown",
+                options=[{"label": "All Products", "value": "all"}] +
+                        [{"label": p, "value": p} for p in sorted(df["Product"].unique())],
+                value="all", className="dropdown"),
+        ], className="filter-field"),
+        html.Div([
+            html.Label("Date range", htmlFor="start-date", className="control-label"),
+            dcc.DatePickerRange(id="date-range", start_date_id="start-date", end_date_id="end-date",
+                min_date_allowed=df["Date"].min().date(), max_date_allowed=df["Date"].max().date(),
+                start_date=df["Date"].min().date(), end_date=df["Date"].max().date(),
+                display_format="MMM D, YYYY", minimum_nights=0, number_of_months_shown=1,
+                className="date-picker"),
+        ], className="filter-field date-field"),
+        html.Fieldset([
+            html.Legend("Chart metric", className="control-label"),
+            dcc.RadioItems(id="metric-radio", options=[
+                {"label": "Revenue ($)", "value": "Total Value"},
+                {"label": "Quantity", "value": "Quantity"}],
+                value="Total Value", className="radio-group"),
+        ], className="filter-field metric-field"),
+    ], className="controls-container", **{"aria-label": "Sales filters"}),
+    html.Section(id="kpis-container", className="kpi-container",
+                 **{"aria-label": "Sales summary", "aria-live": "polite"}),
+    html.Section([
+        dcc.Graph(id="bar-chart", className="dash-graph",
+                  config={"displaylogo": False, "responsive": True}),
+        dcc.Graph(id="line-chart", className="dash-graph",
+                  config={"displaylogo": False, "responsive": True}),
+    ], className="charts-container", **{"aria-label": "Sales charts"}),
+], className="dashboard-shell")
 
 # Enable development debugging only when explicitly requested
 if __name__ == "__main__":

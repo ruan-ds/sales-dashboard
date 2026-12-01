@@ -16,26 +16,26 @@ class DashboardTests(unittest.TestCase):
 
     def test_totals_and_aggregation(self):
         cards, bar, line = self.render()
-        self.assertEqual(cards[0].children, "Total Revenue: $7,077,560.00")
-        self.assertEqual(cards[1].children, "Total Quantity Sold: 5024")
+        self.assertEqual(cards[0].children[1].children, "$7,077,560.00")
+        self.assertEqual(cards[1].children[1].children, "5,024")
         self.assertEqual(len(bar.data[0].x), 6)
         self.assertEqual(sum(bar.data[0].y), 7077560)
         self.assertEqual(sum(line.data[0].y), 7077560)
 
     def test_cleared_controls_use_full_dataset(self):
         cards, _, _ = self.render(None, None, None)
-        self.assertEqual(cards[0].children, "Total Revenue: $7,077,560.00")
+        self.assertEqual(cards[0].children[1].children, "$7,077,560.00")
 
     def test_empty_and_reversed_ranges(self):
         for start, end in [("2024-01-01", "2024-01-01"), ("2024-12-31", "2024-01-01")]:
             cards, bar, line = self.render("Monitor", start, end)
-            self.assertEqual(cards[2].children, "Average Ticket: $0.00")
+            self.assertEqual(cards[2].children[1].children, "$0.00")
             self.assertTrue(bar.layout.annotations)
             self.assertTrue(line.layout.annotations)
 
     def test_product_quantity(self):
         cards, bar, line = self.render("Monitor", metric="Quantity")
-        self.assertEqual(cards[1].children, "Total Quantity Sold: 806")
+        self.assertEqual(cards[1].children[1].children, "806")
         self.assertEqual(sum(bar.data[0].y), 806)
         self.assertEqual(sum(line.data[0].y), 806)
 
