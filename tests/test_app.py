@@ -29,11 +29,17 @@ class DashboardTests(unittest.TestCase):
             for metric in ("Total Value", "Quantity"):
                 with self.subTest(product=product, metric=metric):
                     _, bar, _ = self.render(product, metric=metric)
-                    rows = app.df if product == "all" else app.df[app.df["Product"] == product]
+                    rows = (
+                        app.df
+                        if product == "all"
+                        else app.df[app.df["Product"] == product]
+                    )
                     original = px.bar(rows, x="Product", y=metric)
                     self.assertEqual(list(bar.data[0].x), list(original.data[0].x))
                     self.assertEqual(list(bar.data[0].y), list(original.data[0].y))
-                    self.assertEqual(bar.data[0].hovertemplate, original.data[0].hovertemplate)
+                    self.assertEqual(
+                        bar.data[0].hovertemplate, original.data[0].hovertemplate
+                    )
                     self.assertEqual(bar.layout.barmode, original.layout.barmode)
                     self.assertGreater(bar.data[0].marker.line.width, 0)
 
