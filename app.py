@@ -101,7 +101,7 @@ def update_dashboard(selected_product, start_date, end_date, selected_metric):
                 "Units in the selected period",
             ),
             (
-                "Average Ticket",
+                "Average Sale Value",
                 f"${average_ticket:,.2f}",
                 "Average sales value per row",
             ),

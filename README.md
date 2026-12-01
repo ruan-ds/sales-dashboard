@@ -1,101 +1,140 @@
 # Sales Dashboard
 
-## Descrição
-Ferramenta de visualização e análise de dados de vendas construída com Python. O projeto transforma um dataset CSV em um painel interativo, permitindo explorar métricas de desempenho comercial com filtros dinâmicos e atualização reativa dos gráficos.
-
----
+An interactive sales dashboard built with Python, Dash, pandas, and Plotly Express.
+Explore a CSV dataset using product and date filters, summary metrics, and charts
+that update together.
 
 ## Preview
-![Visão Geral](assets/dashboard_preview.png)
 
-![Série Temporal](assets/dashboard_time_preview.png)
+![Sales overview](assets/dashboard_preview.png)
 
----
+![Sales over time](assets/dashboard_time_preview.png)
 
-## O que este projeto demonstra
-- Manipulação e filtragem de dados com **pandas** (boolean indexing, groupby, agregações)
-- Construção de interface reativa com **Dash**, utilizando callbacks para atualizar múltiplos componentes a partir de inputs simultâneos
-- Geração de visualizações dinâmicas com **Plotly Express** (gráfico de barras e série temporal)
-- Separação entre lógica de dados e camada de apresentação
-- Estilização customizada via CSS com tema escuro aplicado tanto ao layout quanto aos gráficos
+The screenshots show the original layout. The current interface retains the dark
+blue theme with refined spacing, typography, and responsive controls.
 
----
+## Features
 
-## Funcionalidades
-- Filtro por produto (dropdown dinâmico gerado a partir dos dados)
-- Filtro por intervalo de datas
-- Alternância entre métricas: Receita Total e Quantidade Vendida
-- KPIs calculados em tempo real: Receita Total, Quantidade Vendida e Ticket Médio
-- Gráfico de barras por produto e gráfico de linha temporal, ambos reativos aos filtros
+- Product filter populated from the dataset.
+- Date range filter.
+- Revenue and quantity metrics for both charts.
+- Summary cards for total revenue, units sold, and average sales value per row.
+- Product columns with one stacked segment per CSV row: hover over a segment to
+  inspect its product and value for the selected metric.
+- A time series that sums the selected metric by date.
+- A responsive dark theme shared by the interface and charts.
 
----
+## Technical overview
 
-## Tecnologias
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white)
-![Dash](https://img.shields.io/badge/dash-%23008DE4.svg?style=for-the-badge&logo=plotly&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+The project demonstrates pandas filtering and grouping, reactive Dash callbacks,
+Plotly Express charts, and custom CSS. The application remains in a single Python
+module to keep its structure simple.
 
----
+## Requirements
 
-## Estrutura
-```
-├── app.py          # Aplicação Dash e lógica de callbacks
-├── sales.csv       # Dataset de entrada
-├── assets/
-│   └── custom.css  # Tema escuro customizado
-└── requirements    # Dependências do projeto
-```
-## Decisões técnicas
+Validated with Python 3.12.14 and the versions pinned in `requirements`:
 
-- [ADR-008: Padrões de commit](docs/adr/ADR-008-padrao-commit.md)
-- [ADR-010: Regras de escrita para ADRs](docs/adr/ADR-010-regras-de-escrita-para-adrs-do-projeto.md)
+- pandas 2.3.2
+- Plotly 6.3.0
+- Dash 3.2.0
 
-## Instalação e execução
+Direct dependencies are pinned; transitive dependencies are resolved at installation.
 
-Validado com Python 3.12.14. Instale Python 3.12 e execute na raiz do projeto:
+## Installation and usage
+
+Install Python 3.12, clone the repository, and create a virtual environment:
 
 ```sh
+git clone https://github.com/ruan-ds/sales-dashboard.git
+cd sales-dashboard
 python -m venv .venv
 ```
 
-Ative o ambiente no PowerShell com `.venv\Scripts\Activate.ps1` ou no Linux/macOS
-com `source .venv/bin/activate`. Depois:
+Activate it in PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Or on Linux/macOS:
+
+```sh
+source .venv/bin/activate
+```
+
+Install dependencies and start the application:
 
 ```sh
 python -m pip install -r requirements
 python app.py
 ```
 
-Abra http://127.0.0.1:8050. O servidor é destinado ao desenvolvimento local.
-O modo debug fica desligado por padrão. Para ativá-lo no PowerShell, execute
-`$env:DASH_DEBUG="1"` antes de iniciar a aplicação; no Linux/macOS, use
-`DASH_DEBUG=1 python app.py`.
+Open [the local dashboard](http://127.0.0.1:8050/). This server is intended for local
+development. Debug mode is off by default. To enable it in PowerShell:
 
-## Dados e métricas
+```powershell
+$env:DASH_DEBUG="1"
+python app.py
+```
 
-O arquivo `sales.csv`, localizado ao lado de `app.py`, deve conter as colunas
-`Date`, `Product`, `Quantity`, `Unit Price` e `Total Value`, sem campos vazios.
-Datas devem usar `YYYY-MM-DD`; valores numéricos devem ser finitos e não negativos.
-A aplicação valida o arquivo na inicialização e deve ser reiniciada após alterações.
+On Linux/macOS:
 
-Receita é a soma de `Total Value`; quantidade é a soma de `Quantity`.
-`Average Ticket` representa a média de `Total Value` por linha, não por pedido
-identificado. O símbolo `$` é uma convenção de apresentação; o dataset não informa
-a moeda. Linhas repetidas são preservadas, pois não há identificadores de venda
-para distinguir duplicações de transações legítimas.
+```sh
+DASH_DEBUG=1 python app.py
+```
 
-Limpar produto equivale a selecionar todos; datas ausentes usam os limites do
-arquivo. Intervalos sem vendas ou invertidos exibem valores zero e uma mensagem.
+## Dataset and metrics
 
-## Verificação
+`sales.csv` lives next to `app.py`. Required columns are:
+
+| Column | Description |
+| --- | --- |
+| `Date` | Sales date, using `YYYY-MM-DD`. |
+| `Product` | Non-empty product name. |
+| `Quantity` | Number of units sold. |
+| `Unit Price` | Price per unit. |
+| `Total Value` | Sales value for that row. |
+
+The file must contain at least one row, with no missing required values. Numeric
+values must be finite and non-negative. The application validates the file at
+startup; restart it after editing the data.
+
+Total revenue is the sum of `Total Value`; total quantity is the sum of `Quantity`.
+The **Average Sale Value** card is the mean of `Total Value` per row. It does not
+represent an average per distinct order because the dataset has no order identifier.
+The `$` symbol is a display convention; the dataset does not specify a currency.
+Repeated rows are preserved because there are no sale identifiers to distinguish
+duplicates from legitimate repeated transactions.
+
+Clearing the product filter selects all products. Missing dates use the dataset
+boundaries. Empty or reversed date ranges display zero values and an explanatory
+message. Product column segments preserve the input row order and the original
+hover information; the time series is aggregated by date.
+
+## Project structure
+
+```text
+app.py              Dash application, data loading, and callbacks
+sales.csv           Input dataset
+requirements        Pinned direct dependencies
+assets/             Stylesheet and preview images
+tests/              Regression tests
+docs/adr/           Architecture decision records
+```
+
+## Verification
+
+With the virtual environment activated:
 
 ```sh
 python -m unittest discover -s tests -v
 ```
 
-Os testes verificam filtros, totais, agregação, CSV inválido, execução a partir de
-outro diretório e rotas HTTP/callback. Não substituem a revisão visual no navegador.
-As versões diretas estão fixadas em `requirements`; dependências transitivas ainda
-são resolvidas durante a instalação.
+The tests cover filters, totals, original column segments and hover information,
+invalid CSV files, importing from another directory, and HTTP routes and callbacks.
+They complement visual review in the browser.
+
+## Architecture decisions
+
+- [ADR-008: Commit conventions](docs/adr/ADR-008-commit-conventions.md)
+- [ADR-010: Writing rules for project ADRs](docs/adr/ADR-010-adr-writing-rules.md)
