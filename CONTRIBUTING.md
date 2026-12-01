@@ -7,7 +7,7 @@ improvements; discuss new features or substantial changes before implementing th
 ## Before submitting
 
 - Read the [public license](LICENSE), [contributor agreement](CLA.md), and
-  [commit conventions](docs/adr/ADR-008-commit-conventions.md).
+  [commit conventions](docs/adr/ADR-000-commit-conventions.md).
 - Describe the problem, the change, and how it was verified.
 - Run `python -m unittest discover -s tests -v` in the environment described in
   [README.md](README.md). Add regression coverage when changing existing behavior.
@@ -19,7 +19,7 @@ The CLA allows incorporation and alternative commercial licensing; it does not
 transfer your ownership or create equity, partnership, or an automatic right to
 payment. Do not submit work you are not authorized to license on those terms.
 
-Keep functional changes separate from formatting. Under ADR-008, run Ruff and
+Keep functional changes separate from formatting. Under ADR-000, run Ruff and
 Black after code review approval, then commit formatting separately if it changes
 files. Use English commit messages with a type and scope.
 

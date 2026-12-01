@@ -136,10 +136,9 @@ They complement visual review in the browser.
 
 ## Architecture decisions
 
-- [ADR-008: Commit conventions](docs/adr/ADR-008-commit-conventions.md)
-- [ADR-010: Writing rules for project ADRs](docs/adr/ADR-010-adr-writing-rules.md)
-
-- [ADR-011: Noncommercial licensing and contribution permissions](docs/adr/ADR-011-noncommercial-licensing-and-contributions.md)
+- [ADR-000: Commit conventions](docs/adr/ADR-000-commit-conventions.md)
+- [ADR-001: Writing rules for project ADRs](docs/adr/ADR-001-adr-writing-rules.md)
+- [ADR-002: Noncommercial licensing and contribution permissions](docs/adr/ADR-002-noncommercial-licensing-and-contributions.md)
 
 ## License and attribution
 

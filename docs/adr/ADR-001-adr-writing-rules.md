@@ -1,4 +1,4 @@
-# ADR-010: Writing rules for project ADRs
+# ADR-001: Writing rules for project ADRs
 
 - Status: Accepted
 - Date: 2026-08-24
@@ -13,6 +13,7 @@ the decision, its motivation, and its relationship to the existing architecture.
 
 Adopt these writing rules for ADRs in this repository:
 
+- Number ADRs consecutively starting at `000`, without gaps.
 - Use numbered, descriptive filenames, replacing characters incompatible with the
   filesystem with hyphens. Use the title format `ADR-XXX: Decision description`.
 - Begin each document with a single `#` heading.
@@ -27,7 +28,7 @@ Adopt these writing rules for ADRs in this repository:
 - Keep the text concise and focused on the decision: why it was made, what changed,
   and what impact it had.
 
-Use ADR-010 to review existing ADRs that do not follow this structure, especially
+Use ADR-001 to review existing ADRs that do not follow this structure, especially
 when they are updated or a related architectural decision is recorded.
 
 ## Consequences

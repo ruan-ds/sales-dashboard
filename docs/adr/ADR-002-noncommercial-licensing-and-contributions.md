@@ -1,4 +1,4 @@
-# ADR-011: Noncommercial licensing and contribution permissions
+# ADR-002: Noncommercial licensing and contribution permissions
 
 - Status: Accepted
 - Date: 2026-12-01

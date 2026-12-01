@@ -1,4 +1,4 @@
-# ADR-008: Commit conventions
+# ADR-000: Commit conventions
 
 - Status: Defined
 
@@ -35,7 +35,7 @@ Examples:
 
 - `feat(appointments): add appointment creation endpoint`
 - `fix(auth): correct token expiration validation`
-- `docs(adr-006): update package manager from NPM to Bun`
+- `docs(adr-000): clarify commit conventions`
 - `chore(docker): add postgres service to compose`
 
 The workflow requires an initial staged commit followed by code review. After
@@ -51,7 +51,7 @@ Formatters (Black, Ruff, Prettier, ESLint) must run **after code review is appro
 Running them earlier adds cosmetic changes to the review diff and obscures the
 substantive changes.
 
-See [ADR-010](ADR-010-adr-writing-rules.md) for the document structure used here.
+See [ADR-001](ADR-001-adr-writing-rules.md) for the document structure used here.
 
 ## Consequences
 
