@@ -1,0 +1,103 @@
+Sales Dashboard Noncommercial License 1.0
+
+Copyright (c) ruan-ds and the respective contributors.
+Original project: sales-dashboard
+Original repository: https://github.com/ruan-ds/sales-dashboard
+Project rights holder and commercial licensing contact: ruan-ds
+
+1. Scope and ownership
+
+This license covers the original code, styles, and documentation in this project
+and contributions incorporated under the project's contributor agreement
+(the "Software"), to the extent the applicable rights holder can license them.
+Third-party libraries, materials, and separately licensed content retain their
+own terms. This license does not establish ownership or provenance of input data,
+including sales.csv, or grant rights over data belonging to others.
+
+Copyright ownership is retained by the respective rights holders. Permission to
+modify the Software does not transfer ownership of the original Software, and
+ownership of a modification does not remove the conditions on the original parts.
+
+2. Noncommercial permission
+
+Subject to these conditions, you may use, reproduce, study, modify, and create
+works based on the Software for personal, educational, research, experimental,
+and other noncommercial purposes. You may share original or modified copies
+without charge for those purposes under the conditions below. This permission
+is worldwide, royalty-free, non-exclusive, and lasts for the copyright term
+unless terminated under section 7.
+
+Noncommercial means not primarily intended for commercial advantage, monetary
+compensation, or the operation of a commercial business. Educational or research
+labels do not, by themselves, make an otherwise commercial use noncommercial.
+
+3. Commercial use requires separate permission
+
+This public license does not authorize commercial use. Prior express written
+permission from the project rights holder is required for, among other things:
+
+- Selling, renting, sublicensing commercially, or reselling the Software or a
+  product containing protected portions of it.
+- Incorporating the Software into a commercial product or service, including
+  paid hosting, SaaS, consulting, or deliverables supplied to paying clients.
+- Using the Software for internal business operations or commercial sales analysis.
+- Distributing the Software as part of a paid course, paid package, or commercial
+  marketplace offering, even when the Software itself is described as free.
+
+Giving attribution, modifying the Software, or providing access without a
+separate charge does not substitute for commercial permission. Written commercial
+terms may grant exceptions and control only the uses and material they cover.
+The rights holder may license their own material on other terms without assigning
+its ownership. See COMMERCIAL-LICENSING.md for how to request permission.
+
+4. Attribution, modifications, and redistribution
+
+When you redistribute any protected part of the Software, with or without changes,
+or make a modified project containing it available to others, you must:
+
+- Include this entire license and preserve applicable copyright, license, and
+  attribution notices.
+- Explicitly identify sales-dashboard, its original author ruan-ds, and
+  https://github.com/ruan-ds/sales-dashboard as the source in the destination
+  project's README or equivalent accessible documentation. A link hidden only
+  in source code or Git history is not sufficient.
+- Clearly identify modified versions and describe the changes, without presenting
+  those changes as work by the original author or suggesting their endorsement.
+- Keep these permissions and restrictions applicable to the original protected
+  portions in every redistributed copy. You may choose terms for your own additions
+  only insofar as they do not contradict these conditions or claim rights over
+  the original portions that you do not hold.
+
+If the destination has no README, provide a clearly named attribution document
+alongside the distributed material. For a hosted modified version, make the
+attribution, change notice, and license accessible through its documentation or
+an about/credits page. No public release of your source code is required solely
+by this license.
+
+5. Reserved rights and exceptions
+
+No trademark permission or claim of sponsorship is granted. No patent license is
+granted. All permissions not expressly granted are reserved. Nothing here limits
+exceptions or rights that applicable law grants independently of this license.
+This license does not claim ownership of independently created programs, general
+ideas, or the user's input data and independently created analysis results.
+Output that reproduces protected Software material remains subject to its terms.
+
+6. No warranty or voluntary support commitment
+
+To the extent permitted by applicable law, the Software is provided "as is",
+without warranties of any kind, and its rights holders are not liable for losses
+arising from its use. No maintenance, support, or updates are promised under this
+public license. Mandatory legal rights and obligations remain unaffected.
+
+7. Breach and governing law
+
+Your permissions under this license terminate if you breach its conditions.
+Cease activities requiring those permissions unless and until the rights holder
+expressly reinstates them in writing or grants a separate authorization.
+Compliant recipients do not lose their own permissions merely because a person
+who supplied their copy violated this license.
+
+This license is governed by Brazilian law, without excluding mandatory rules
+applicable in another jurisdiction. It is a custom noncommercial license, not
+an OSI-approved open-source license.

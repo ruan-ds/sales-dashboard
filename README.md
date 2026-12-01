@@ -138,3 +138,30 @@ They complement visual review in the browser.
 
 - [ADR-008: Commit conventions](docs/adr/ADR-008-commit-conventions.md)
 - [ADR-010: Writing rules for project ADRs](docs/adr/ADR-010-adr-writing-rules.md)
+
+- [ADR-011: Noncommercial licensing and contribution permissions](docs/adr/ADR-011-noncommercial-licensing-and-contributions.md)
+
+## License and attribution
+
+This project uses the custom [Sales Dashboard Noncommercial License 1.0](LICENSE).
+Personal, educational, experimental, and other noncommercial use, modification,
+and free redistribution are permitted under its conditions. Commercial use,
+including internal business operations, requires prior express written permission.
+See [commercial licensing](COMMERCIAL-LICENSING.md) for requests.
+
+Modified and redistributed projects must explicitly credit **sales-dashboard** and
+**ruan-ds**, link to https://github.com/ruan-ds/sales-dashboard in their README or
+equivalent accessible documentation, preserve the license and applicable notices,
+and identify modifications. Attribution does not authorize commercial use.
+
+This is source-available software under a noncommercial license, not an OSI-approved
+open-source project. Third-party components and input data have their own rights;
+the license does not establish the provenance of the CSV dataset.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and explicitly accept [CLA.md](CLA.md)
+before a contribution is merged. Contributors keep ownership of their contributions
+and grant the permissions needed for incorporation and alternative licensing,
+including commercial use. Contributions do not create a partnership, equity
+interest, or automatic entitlement to payment.
