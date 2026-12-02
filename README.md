@@ -6,9 +6,9 @@ that update together.
 
 ## Preview
 
-![Sales overview](assets/dashboard_preview.jpg)
+![Sales overview](assets/dashboard_preview.png)
 
-![Sales over time](assets/dashboard_time_preview.jpg)
+![Sales over time](assets/dashboard_time_preview.png)
 
 Current dashboard with all products selected and the full dataset date range.
 The product columns retain one segment per sales record.
