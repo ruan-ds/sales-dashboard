@@ -100,3 +100,49 @@ h1 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; line-he
 .date-picker .DateRangePickerInput_arrow { flex: 0 0 18px; }
 .date-picker .DateRangePickerInput__withBorder { background: #172438; }
 .date-picker { display: block; width: 100%; }
+/* The calendar shortcut dialog otherwise keeps its white vendor background
+   while inheriting the dashboard's light text. Scope overrides to this picker. */
+.date-picker .DayPickerKeyboardShortcuts_panel {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #40516a;
+    border-radius: 8px;
+}
+.date-picker .DayPickerKeyboardShortcuts_title {
+    color: var(--text);
+    padding-right: 24px;
+}
+.date-picker .KeyboardShortcutRow_key { color: #b8d4ff; }
+.date-picker .KeyboardShortcutRow_action { color: var(--text); }
+.date-picker .DayPickerKeyboardShortcuts_closeSvg { fill: var(--muted); }
+.date-picker .DayPickerKeyboardShortcuts_close:hover .DayPickerKeyboardShortcuts_closeSvg,
+.date-picker .DayPickerKeyboardShortcuts_close:focus-visible .DayPickerKeyboardShortcuts_closeSvg {
+    fill: var(--text);
+}
+.date-picker .DayPickerKeyboardShortcuts_show__bottomRight::before,
+.date-picker .DayPickerKeyboardShortcuts_show__topRight::before {
+    border-right-color: #315d9c;
+}
+.date-picker .DayPickerKeyboardShortcuts_show__topLeft::before { border-left-color: #315d9c; }
+.date-picker .DayPickerKeyboardShortcuts_show__bottomRight:hover::before,
+.date-picker .DayPickerKeyboardShortcuts_show__topRight:hover::before {
+    border-right-color: #294c7f;
+}
+.date-picker .DayPickerKeyboardShortcuts_show__topLeft:hover::before { border-left-color: #294c7f; }
+
+/* Plotly toolbar help is rendered with pseudo-elements, independently of
+   figure hoverlabel colors. Keep both kinds of tooltip readable on dark cards. */
+.dash-graph .js-plotly-plot .plotly [data-title]::after {
+    background: #142238;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+.dash-graph .js-plotly-plot .plotly [data-title]::before { border-bottom-color: #142238; }
+.dash-graph .js-plotly-plot .plotly .vertical [data-title]::before {
+    border-bottom-color: transparent;
+    border-left-color: #142238;
+}
+/* Give each responsive Plotly canvas a definite row instead of allowing
+   its percentage height to collapse during a resize. */
+.charts-container { grid-auto-rows: minmax(382px, auto); }
