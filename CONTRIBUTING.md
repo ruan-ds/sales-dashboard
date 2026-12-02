@@ -27,3 +27,21 @@ Reports and suggestions are welcome without the CLA. If an issue contains code o
 other protected material intended for incorporation, the required permissions must
 be established before it is included. The maintainer must not assume acceptance
 from an issue, a pull request, or an informal comment alone.
+
+## Review tools
+
+With the project's virtual environment activated, install the development tools:
+
+```sh
+python -m pip install black ruff
+```
+
+After code review approval, run the checks and formatting required by ADR-000:
+
+```sh
+python -m ruff check .
+python -m black .
+```
+
+If formatting changes files, commit those changes separately. These are development
+tools; the dashboard's runtime dependencies remain in `requirements`.
